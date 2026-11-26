@@ -138,6 +138,8 @@ dialog::backdrop{background:rgba(14,16,48,.88)}
 .case-grid.land{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .case-grid.land .card{flex:0 0 calc((100% - 32px)/3)}
 .case .card p{color:#b9bcd8}
+.case + .case{padding-top:0}
+.case-grid.reels{grid-template-columns:repeat(4,1fr)}
 .case-panel{position:relative}
 .case-logo{position:absolute;top:36px;right:44px;width:140px;height:auto}
 @media(max-width:900px){.case-logo{position:static;display:block;width:90px;margin:0 0 18px}}
@@ -225,12 +227,24 @@ dialog::backdrop{background:rgba(14,16,48,.88)}
 </div></section>
 <section class="case" id="eagle"><div class="wrap">
   <div class="case-panel">
-    <img class="case-logo" src="img/logo.PNG" alt="Eagle Real Estate Development logo">
+    <img class="case-logo" src="img/logo.png" alt="Eagle Real Estate Development logo">
     <p class="eyebrow">Featured project</p>
     <h2>Eagle Real Estate Development</h2>
     <p class="lead">Video promos for "Eagle Real Estate Developments" presenting their new 3 big projects : Golden, Green & Rehab Plaza and their clients reviews.</p>
     <div class="case-meta"><span>5 videos</span><span>Real estate</span><span>Promo</span></div>
     <div class="case-grid" id="eagleGrid"></div>
+  </div>
+</div></section>
+<section class="case" id="safwa"><div class="wrap">
+  <div class="case-panel">
+    <img class="case-logo" src="img/logo2.png" alt="Dar Elsafwa logo">
+    <p class="eyebrow">Featured project</p>
+    <h2>Dar Elsafwa</h2>
+    <p class="lead">Dar Elsafwa is a Drug Addiction Treatment Center.
+      The 8 reels are discusing recovered people experience and what helped them in their journey.
+    </p>
+    <div class="case-meta"><span>8 reels</span><span>Instagram</span><span>Vertical</span></div>
+    <div class="case-grid reels" id="safwaGrid"></div>
   </div>
 </div></section>
 <section class="reviews" id="reviews"><div class="wrap">
@@ -257,7 +271,7 @@ dialog::backdrop{background:rgba(14,16,48,.88)}
     <p>I’ve been editing for about two years, focused on promotional videos and Instagram reels. I like short formats where every second has to earn its place.</p>
   </div>
   <div class="side">
-  <img class="photo" src="img\profile.jpg" alt="Portrait of the video editor" width="300" height="300">
+  <img class="photo" src="img/profile.jpg" alt="Portrait of the video editor" width="300" height="300">
   <div class="stats">
     <div class="stat"><b>2 Years</b>Of Editing Experience</div>
     <div class="stat"><b>Reels + Promos</b>Are My Specialty</div>
@@ -272,12 +286,17 @@ dialog::backdrop{background:rgba(14,16,48,.88)}
   <div class="links">
     <a class="btn primary" href="mailto:pavlybassem18@gmail.com">Email me</a>
    <a class="btn insta" href="https://www.instagram.com/pavly_bassem" target="_blank" rel="noopener">Instagram</a>
-<a class="btn whatsapp" href="https://wa.me/01223523881" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn whatsapp" href="https://wa.me/201223523881" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">© <span id="yr"></span> PAVLY. All rights reserved.</div></footer>
+
+<dialog id="dlg"><div class="modal">
+  <button class="close" id="closeBtn">Close</button>
+  <div id="player"></div>
+</div></dialog>
 
 <script>
 /* ===== EDIT YOUR PROJECTS HERE =====
@@ -298,6 +317,8 @@ const projects = [
 ];
 
 const grid = document.getElementById("grid");
+const dlg = document.getElementById("dlg");
+const player = document.getElementById("player");
 
 const gridWide = document.getElementById("gridWide");
 function render(filter){
@@ -306,7 +327,7 @@ function render(filter){
     if(filter !== "all" && p.type !== filter) return;
     const b = document.createElement("button");
     b.className = "card" + (p.wide ? " wide" : "");
-    b.setAttribute("aria-label","Watch "+p.title+(p.video ? " (opens in a new tab)" : ""));
+    b.setAttribute("aria-label","Watch "+p.title+"");
     b.innerHTML = '<div class="thumb" style="--c:'+p.color+'">'
       + (p.poster ? '<img src="'+p.poster+'" alt="" loading="lazy">' : '')
       + '<span class="play"></span><span class="tag">'+(p.type==="Reel"?"Reel":"Promo")+'</span></div>'
@@ -318,11 +339,21 @@ function render(filter){
 
 function openProject(i){ openVideo(projects[i]); }
 function openVideo(p){
-  // No link added yet -> do nothing
-  if(!p.video) return;
-  // Open the video's link (Google Drive, YouTube, etc.) in a new tab
-  window.open(p.video, "_blank", "noopener");
+  const v = p.video;
+  if(!v) return;
+  const drive = v.match(/drive\.google\.com\/file\/d\/([^\/?#]+)/);
+  const yt = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+  const vimeo = v.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if(yt){ player.innerHTML = '<iframe src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="'+p.title+'"></iframe>'; }
+  else if(vimeo){ player.innerHTML = '<iframe src="https://player.vimeo.com/video/'+vimeo[1]+'?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="'+p.title+'"></iframe>'; }
+  else if(drive){ player.innerHTML = '<iframe src="https://drive.google.com/file/d/'+drive[1]+'/preview" allow="autoplay" allowfullscreen title="'+p.title+'"></iframe>'; }
+  else { player.innerHTML = '<video src="'+v+'" controls autoplay playsinline></video>'; }
+  dlg.classList.toggle("wide", !!p.wide);
+  dlg.showModal();
 }
+dlg.addEventListener("close",()=>{ player.innerHTML=""; });
+document.getElementById("closeBtn").onclick = ()=>dlg.close();
+dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
 
 document.querySelectorAll(".filters button").forEach(btn=>{
   btn.onclick = ()=>{
@@ -345,12 +376,33 @@ if(eagle.every(p=>p.wide)) eagleGrid.classList.add("land");
 eagle.forEach(p=>{
   const b = document.createElement("button");
   b.className = "card" + (p.wide ? " wide" : "");
-  b.setAttribute("aria-label","Watch "+p.title+(p.video ? " (opens in a new tab)" : ""));
+  b.setAttribute("aria-label","Watch "+p.title+"");
   b.innerHTML = '<div class="thumb" style="--c:'+p.color+'">'
     + (p.poster ? '<img src="'+p.poster+'" alt="" loading="lazy">' : '')
     + '<span class="play"></span></div><h3>'+p.title+'</h3>';
   b.onclick = ()=>openVideo(p);
   eagleGrid.appendChild(b);
+});
+const safwa = [
+  {title:"Safwa 1", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1TzG5ykJeCfi0lhdHgAK7xhIsflcTMCto/view?usp=drive_link", poster:"img/safwa 1.png", color:"#2338f5"},
+  {title:"Safwa 2", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1Y93ZsP5WsRUICYk8N8hZsXLamgcjc7r_/view?usp=drive_link", poster:"img/safwa 2.png", color:"#2338f5"},
+  {title:"Safwa 3", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1Z6YQ4297UNfv6Zv_aF7nFg6ZzeyUEZ8J/view?usp=drive_link", poster:"img/safwa 3.png", color:"#2338f5"},
+  {title:"Safwa 4", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1fkQj0tFsA_Lq2kwyKp5hz-eNG2L-5Ats/view?usp=drive_link", poster:"img/safwa 4.png", color:"#2338f5"},
+  {title:"Safwa 5", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1tGLUFv47FI6IS_orU8mk86fxHhC8GBCk/view?usp=drive_link", poster:"img/safwa 5.png", color:"#2338f5"},
+  {title:"Safwa 6", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1VtR_8gLZLZWvJNt8qBztSKXHiu1XsFcA/view?usp=drive_link", poster:"img/safwa 6.png", color:"#2338f5"},
+  {title:"Safwa 7", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/11sK76_rbSzDDSNLiNS-GdLcmbS_U1Mcg/view?usp=drive_link", poster:"img/safwa 7.png", color:"#2338f5"},
+  {title:"Safwa 8", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/13Hl10DRo94gNMXwdYYOoLXXGxSEWRKF7/view?usp=drive_link", poster:"img/safwa 8.png", color:"#2338f5"}
+];
+const safwaGrid = document.getElementById("safwaGrid");
+safwa.forEach(p=>{
+  const b = document.createElement("button");
+  b.className = "card" + (p.wide ? " wide" : "");
+  b.setAttribute("aria-label","Watch "+p.title);
+  b.innerHTML = '<div class="thumb" style="--c:'+p.color+'">'
+    + (p.poster ? '<img src="'+p.poster+'" alt="" loading="lazy">' : '')
+    + '<span class="play"></span></div><h3>'+p.title+'</h3>';
+  b.onclick = ()=>openVideo(p);
+  safwaGrid.appendChild(b);
 });
 render("all");
 /* ===== EDIT YOUR REVIEWS HERE =====
