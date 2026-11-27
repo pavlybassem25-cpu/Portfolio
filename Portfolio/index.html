@@ -76,6 +76,11 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem)
 .card:hover .thumb{transform:scale(1.03)}
 .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .grid.wide-grid{grid-template-columns:repeat(3,1fr);margin-bottom:34px}
+.grid.wide-grid.four{grid-template-columns:repeat(4,1fr)}
+.grid.wide-grid:empty{display:none}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid.wide-grid.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid.wide-grid.four{grid-template-columns:1fr}}
 @media(max-width:900px){.grid.wide-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.grid.wide-grid{grid-template-columns:1fr}}.card.wide .thumb{aspect-ratio:16/9}
 dialog.wide{max-width:min(92vw,900px)}
@@ -227,7 +232,7 @@ dialog::backdrop{background:rgba(14,16,48,.88)}
 </div></section>
 <section class="case" id="eagle"><div class="wrap">
   <div class="case-panel">
-    <img class="case-logo" src="img/logo.PNG" alt="Eagle Real Estate Development logo">
+    <img class="case-logo" src="img/logo.png" alt="Eagle Real Estate Development logo">
     <p class="eyebrow">Featured project</p>
     <h2>Eagle Real Estate Development</h2>
     <p class="lead">Video promos for "Eagle Real Estate Developments" presenting their new 3 big projects : Golden, Green & Rehab Plaza and their clients reviews.</p>
@@ -309,8 +314,8 @@ const projects = [
   {title:"Attwa", client:"", type:"Reel",  video:"https://drive.google.com/file/d/1XRlIrjYWGy9PapTk9Wa8B0Ttso0qhNUB/view?usp=sharing", poster:"img/reel 1.jpg", color:"#2338f5"},
   {title:"فرغلي", client:"", type:"Reel",  video:"https://drive.google.com/file/d/1k6UkR0JbjGSH-6o0KD8CpP5Vyo6D32j8/view?usp=sharing", poster:"img/farghaly.png", color:"#0e1030"},
   {title:"Beauty Center", client:"", type:"Reel",  video:"https://drive.google.com/file/d/17XQ2Uj0P-dN2tbD9SJsWOLNkG81w6xyM/view?usp=sharing", poster:"img/lush.png", color:"#7a5cff"},
-  {title:"Stalion Gym 1", client:"", type:"Reel",  video:"https://drive.google.com/file/d/1UOLMAfiETY65xCCbzHynvunqXASXP_vK/view?usp=sharing", poster:"img/reel 5.png", color:"#7a5cff"},
-  {title:"Stalion Gym 2", client:"", type:"Reel",  video:"https://drive.google.com/file/d/1qPC2I7hOM0PQLEWhnDb56eSvjgoSm1XO/view?usp=sharing", poster:"img/reel 4.png", color:"#7a5cff"},
+  {title:"Stalion Gym 01", client:"", type:"Reel",  video:"https://drive.google.com/file/d/1UOLMAfiETY65xCCbzHynvunqXASXP_vK/view?usp=sharing", poster:"img/reel 5.png", color:"#7a5cff"},
+  {title:"Stalion Gym 02", client:"", type:"Reel",  video:"https://drive.google.com/file/d/1qPC2I7hOM0PQLEWhnDb56eSvjgoSm1XO/view?usp=sharing", poster:"img/reel 4.png", color:"#7a5cff"},
   {title:"Vet Clinic", client:"", type:"Promo", video:"https://drive.google.com/file/d/1xGW89BUuJl8HHQR5USOE8uIlR64JjKps/view?usp=sharing", poster:"img/vet.png", color:"#ff5c8a", wide:true},
   {title:"Course Center", client:"", type:"Promo", video:"https://drive.google.com/file/d/1xB8MTIcWVR6VSskLmX30aEp9gByFBD3_/view?usp=sharing", poster:"img/coptic.png", color:"#e08a00", wide:true},
   {title:"Chat-Gpt", client:"", type:"Promo",  video:"https://drive.google.com/file/d/1i9Qe_hAL2_oMVtufbJuRLdyhCr4K83Cu/view?usp=sharing", poster:"img/promo 3.png", color:"#14a37f", wide:true}
@@ -321,19 +326,28 @@ const dlg = document.getElementById("dlg");
 const player = document.getElementById("player");
 
 const gridWide = document.getElementById("gridWide");
+const caseSections = [document.getElementById("eagle"), document.getElementById("safwa")];
+function makeCard(p){
+  const b = document.createElement("button");
+  b.className = "card" + (p.wide ? " wide" : "");
+  b.setAttribute("aria-label","Watch "+p.title);
+  b.innerHTML = '<div class="thumb" style="--c:'+p.color+'">'
+    + (p.poster ? '<img src="'+p.poster+'" alt="" loading="lazy">' : '')
+    + '<span class="play"></span><span class="tag">'+(p.type==="Reel"?"Reel":"Promo")+'</span></div>'
+    + '<h3>'+p.title+'</h3><p>'+p.client+'</p>';
+  b.onclick = ()=>openVideo(p);
+  return b;
+}
 function render(filter){
   grid.innerHTML = ""; gridWide.innerHTML = "";
-  projects.forEach((p,i)=>{
-    if(filter !== "all" && p.type !== filter) return;
-    const b = document.createElement("button");
-    b.className = "card" + (p.wide ? " wide" : "");
-    b.setAttribute("aria-label","Watch "+p.title+"");
-    b.innerHTML = '<div class="thumb" style="--c:'+p.color+'">'
-      + (p.poster ? '<img src="'+p.poster+'" alt="" loading="lazy">' : '')
-      + '<span class="play"></span><span class="tag">'+(p.type==="Reel"?"Reel":"Promo")+'</span></div>'
-      + '<h3>'+p.title+'</h3><p>'+p.client+'</p>';
-    b.onclick = ()=>openProject(i);
-    (p.wide ? gridWide : grid).appendChild(b);
+  const all = filter === "all";
+  caseSections.forEach(s=>{ s.hidden = !all; });
+  const list = all ? projects
+             : filter === "Reel" ? [...projects, ...safwa]
+             : [...projects, ...eagle];
+  list.forEach(p=>{
+    if(!all && p.type !== filter) return;
+    (p.wide ? gridWide : grid).appendChild(makeCard(p));
   });
 }
 
@@ -366,10 +380,10 @@ document.querySelectorAll(".filters button").forEach(btn=>{
 document.getElementById("yr").textContent = new Date().getFullYear();
 const eagle = [
   {title:"GOLDEN PLAZA 01", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/100Whe4BVWimSQpzSle12e21m7yZlomz3/view?usp=sharing", poster:"img/golden.png", color:"#2338f5", wide:true},
+  {title:"GOLDEN PLAZA 02", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/11SbR98T_5vL-ZMoj5u8iWneAdZODsmo6/view?usp=sharing", poster:"img/show.png", color:"#2338f5", wide:true},
   {title:"GREEN PLAZA", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/1e7VSLf17-c8T4HIVXxv8zMNtBXso3UOG/view?usp=sharing", poster:"img/green.png", color:"#2338f5", wide:true},
   {title:"REHAB PLAZA", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/1Z1qgcKtIi4wWZ51eQyI9zIjU-Z7kTueh/view?usp=sharing", poster:"img/rehab.png", color:"#2338f5", wide:true},
-  {title:"GOLDEN PLAZA REVIEWS", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/1VWaISakogF4vvowW2lXdPi_r-sYmXFV4/view?usp=sharing", poster:"img/review.png", color:"#2338f5", wide:true},
-  {title:"GOLDEN PLAZA 02", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/11SbR98T_5vL-ZMoj5u8iWneAdZODsmo6/view?usp=sharing", poster:"img/show.png", color:"#2338f5", wide:true}
+  {title:"GOLDEN PLAZA REVIEWS", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/1VWaISakogF4vvowW2lXdPi_r-sYmXFV4/view?usp=sharing", poster:"img/review.png", color:"#2338f5", wide:true}
 ];
 const eagleGrid = document.getElementById("eagleGrid");
 if(eagle.every(p=>p.wide)) eagleGrid.classList.add("land");
@@ -384,14 +398,14 @@ eagle.forEach(p=>{
   eagleGrid.appendChild(b);
 });
 const safwa = [
-  {title:"Safwa 1", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1TzG5ykJeCfi0lhdHgAK7xhIsflcTMCto/view?usp=drive_link", poster:"img/safwa 1.PNG", color:"#2338f5"},
-  {title:"Safwa 2", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1Y93ZsP5WsRUICYk8N8hZsXLamgcjc7r_/view?usp=drive_link", poster:"img/safwa 2.PNG", color:"#2338f5"},
-  {title:"Safwa 3", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1Z6YQ4297UNfv6Zv_aF7nFg6ZzeyUEZ8J/view?usp=drive_link", poster:"img/safwa 3.PNG", color:"#2338f5"},
-  {title:"Safwa 4", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1fkQj0tFsA_Lq2kwyKp5hz-eNG2L-5Ats/view?usp=drive_link", poster:"img/safwa 4.PNG", color:"#2338f5"},
-  {title:"Safwa 5", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1tGLUFv47FI6IS_orU8mk86fxHhC8GBCk/view?usp=drive_link", poster:"img/safwa 5.PNG", color:"#2338f5"},
-  {title:"Safwa 6", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1VtR_8gLZLZWvJNt8qBztSKXHiu1XsFcA/view?usp=drive_link", poster:"img/safwa 6.PNG", color:"#2338f5"},
-  {title:"Safwa 7", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/11sK76_rbSzDDSNLiNS-GdLcmbS_U1Mcg/view?usp=drive_link", poster:"img/safwa 7.PNG", color:"#2338f5"},
-  {title:"Safwa 8", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/13Hl10DRo94gNMXwdYYOoLXXGxSEWRKF7/view?usp=drive_link", poster:"img/safwa 8.PNG", color:"#2338f5"}
+  {title:"Safwa 01", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1TzG5ykJeCfi0lhdHgAK7xhIsflcTMCto/view?usp=drive_link", poster:"img/safwa 1.PNG", color:"#2338f5"},
+  {title:"Safwa 02", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1Y93ZsP5WsRUICYk8N8hZsXLamgcjc7r_/view?usp=drive_link", poster:"img/safwa 2.PNG", color:"#2338f5"},
+  {title:"Safwa 03", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1Z6YQ4297UNfv6Zv_aF7nFg6ZzeyUEZ8J/view?usp=drive_link", poster:"img/safwa 3.PNG", color:"#2338f5"},
+  {title:"Safwa 04", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1fkQj0tFsA_Lq2kwyKp5hz-eNG2L-5Ats/view?usp=drive_link", poster:"img/safwa 4.PNG", color:"#2338f5"},
+  {title:"Safwa 05", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1tGLUFv47FI6IS_orU8mk86fxHhC8GBCk/view?usp=drive_link", poster:"img/safwa 5.PNG", color:"#2338f5"},
+  {title:"Safwa 06", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/1VtR_8gLZLZWvJNt8qBztSKXHiu1XsFcA/view?usp=drive_link", poster:"img/safwa 6.PNG", color:"#2338f5"},
+  {title:"Safwa 07", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/11sK76_rbSzDDSNLiNS-GdLcmbS_U1Mcg/view?usp=drive_link", poster:"img/safwa 7.PNG", color:"#2338f5"},
+  {title:"Safwa 08", client:"Dar Elsafwa", type:"Reel", video:"https://drive.google.com/file/d/13Hl10DRo94gNMXwdYYOoLXXGxSEWRKF7/view?usp=drive_link", poster:"img/safwa 8.PNG", color:"#2338f5"}
 ];
 const safwaGrid = document.getElementById("safwaGrid");
 safwa.forEach(p=>{
