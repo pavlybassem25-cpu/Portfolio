@@ -93,6 +93,8 @@ a{color:inherit}
 .btn.primary{background:var(--flash);color:var(--ink)}
 .btn.ghost{border:2px solid var(--paper);color:var(--paper)}
 .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.outline{border:2px solid var(--ink);color:var(--ink)}
+.btn.outline:hover{background:rgba(14,16,48,.07)}
 .btn.insta{background:linear-gradient(45deg,#f9a03f 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#9b2fae 100%);border:0;color:#fff}
 .btn.whatsapp{background:#25d366;border:0;color:#0e1030}
 
@@ -179,13 +181,39 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem)
 /* ---------- services ---------- */
 .services{background:var(--ink);color:var(--paper)}
 .services .lead{color:#b9bcd8}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
-.svc div{background:#191c4a;border-radius:18px;padding:30px}
-.svc h3{font-family:var(--display);font-weight:700;font-size:1.35rem;margin-bottom:8px;color:var(--flash)}
-.svc p{color:#c8cbe6;font-size:.98rem}
+.services .eyebrow{margin-bottom:10px}
+.bay{position:relative;border:1px solid rgba(255,255,255,.14);border-radius:26px;background:linear-gradient(180deg,#151840 0%,#0f1235 100%);box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden}
+.bay-bar{display:flex;align-items:center;gap:14px;padding:13px 22px;border-bottom:1px solid rgba(255,255,255,.1);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#8f95c4}
+.bay-lights{display:flex;gap:6px;flex:none}
+.bay-lights i{width:9px;height:9px;border-radius:50%;background:#3a3f78}
+.bay-lights i:nth-child(1){background:var(--pink)} .bay-lights i:nth-child(2){background:var(--flash)} .bay-lights i:nth-child(3){background:#7ee0c3}
+.bay-name{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bay-tc{color:#c8cbe6;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.bay-scrub{position:relative;height:4px;background:rgba(255,255,255,.08)}
+.bay-scrub::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--flash) 0 30%,var(--pink) 30% 64%,#9fb0ff 64% 100%);opacity:.9}
+.bay-scrub::after{content:"";position:absolute;top:-4px;left:0;width:2px;height:12px;border-radius:2px;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.85);animation:scrubx 14s linear infinite}
+@keyframes scrubx{from{left:0}to{left:100%}}
+.bay-ruler{display:flex;justify-content:space-between;padding:14px 24px 0;font-size:.7rem;color:#6f75a8;font-variant-numeric:tabular-nums;letter-spacing:.08em;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 30px) top left/100% 5px repeat-x}
+.tracks{list-style:none;padding:16px 22px 20px;display:grid;gap:12px}
+.svc-row{display:grid;grid-template-columns:70px 1fr;gap:16px;align-items:stretch}
+.tk-side{display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:right;padding-right:12px;border-right:1px solid rgba(255,255,255,.12)}
+.tk-id{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--accent);line-height:1}
+.tk-len{font-size:.72rem;color:#8f95c4;font-variant-numeric:tabular-nums}
+.tk-clip{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:26px;background:linear-gradient(180deg,#1f2359 0%,#191c4a 100%);border-radius:14px;padding:20px 24px;border-left:4px solid var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:background .2s,transform .2s,box-shadow .2s}
+.svc-row:hover .tk-clip,.svc-row:focus-within .tk-clip{background:linear-gradient(180deg,#2b2f78 0%,#232764 100%);transform:translateY(-2px);box-shadow:0 16px 34px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.07)}
+.tk-clip h3{font-family:var(--display);font-weight:700;font-size:1.28rem;line-height:1.15;color:var(--accent);margin-bottom:6px}
+.tk-clip p{color:#c8cbe6;font-size:.96rem;max-width:58ch}
+.tk-wave{display:flex;align-items:center;gap:3px;height:44px;width:134px;flex:none;opacity:.5;transition:opacity .2s}
+.svc-row:hover .tk-wave{opacity:1}
+.tk-wave i{display:block;width:3px;border-radius:2px;background:var(--accent);height:var(--h,40%)}
+.tk-master{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:2px 22px 22px;padding:14px 20px;border:1px dashed rgba(255,255,255,.24);border-radius:14px}
+.tk-master .lbl{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#8f95c4;margin-bottom:2px}
+.tk-master .val{font-weight:700;font-size:1rem;color:var(--paper)}
+.tk-master .val em{font-style:normal;color:var(--flash)}
+.tk-master .btn{min-height:46px;padding:10px 24px;font-size:.95rem}
 
 /* ---------- about ---------- */
-.about{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.about{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
 .side{display:grid;gap:22px;justify-items:center}
 .photo-slot{position:relative;width:min(290px,66vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:6px solid var(--flash);box-shadow:10px 10px 0 var(--cobalt);background:linear-gradient(160deg,#2f45ff 0%,var(--cobalt) 55%,var(--deep) 100%)}
 .photo{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 30%}
@@ -196,6 +224,10 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem)
 .stat:nth-child(3){background:#9fb0ff}
 .stat b{font-family:var(--display);font-weight:800;font-size:2rem;display:block;line-height:1.1;margin-bottom:2px}
 .stat span{font-size:.95rem;font-weight:500}
+.about-lede{font-size:1.12rem;line-height:1.72;max-width:46ch;color:var(--ink)}
+.about-line{margin-top:22px;font-family:var(--display);font-weight:700;font-size:clamp(1.12rem,1.6vw,1.4rem);line-height:1.4;max-width:34ch;letter-spacing:-.01em}
+.about-line mark{background:linear-gradient(transparent 58%,var(--flash) 58%);color:inherit;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.about .cta-row{margin-top:34px}
 
 /* ---------- contact ---------- */
 .contact{background:var(--cobalt);color:var(--paper);text-align:center}
@@ -244,6 +276,21 @@ dialog.wide .player{width:min(100%,calc((96dvh - 96px) * 16 / 9));aspect-ratio:1
   .cta-row .btn{flex:1 1 auto}
   .timeline{margin-top:48px}
 }
+@media(max-width:700px){
+  .bay-ruler{display:none}
+  .bay-name{display:none}
+  .bay-tc{margin-left:auto}
+  .tracks{padding:14px 14px 16px;gap:10px}
+  .svc-row{grid-template-columns:1fr;gap:8px}
+  .tk-side{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px;text-align:left;border-right:0;padding-right:0}
+  .tk-id{font-size:.95rem}
+  .tk-clip{grid-template-columns:1fr;gap:14px;padding:18px 18px 16px}
+  .tk-clip h3{font-size:1.14rem}
+  .tk-clip p{font-size:.93rem}
+  .tk-wave{width:100%;height:30px}
+  .tk-master{margin:0 14px 16px;padding:14px 16px}
+  .tk-master .btn{width:100%}
+}
 @media(max-width:560px){
   .grid{grid-template-columns:repeat(2,1fr);gap:14px}
   .grid.wide-grid{grid-template-columns:1fr}
@@ -269,6 +316,9 @@ dialog.wide .player{width:min(100%,calc((96dvh - 96px) * 16 / 9));aspect-ratio:1
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .playhead{display:none}
+  .bay-scrub::after{display:none}
   .card:hover .thumb,.card:hover .play,.btn:hover{transform:none}
 }
 </style>
@@ -383,22 +433,64 @@ dialog.wide .player{width:min(100%,calc((96dvh - 96px) * 16 / 9));aspect-ratio:1
 </div></section>
 
 <section class="services" id="services"><div class="wrap">
+  <p class="eyebrow">Services</p>
   <h2>What I do</h2>
   <p class="lead">Send me the footage. I send back something ready to post.</p>
-  <div class="svc">
-    <div><h3>Instagram reels</h3><p>Vertical edits with strong hooks, beat-synced cuts, captions, and sound design built for the feed.</p></div>
-    <div><h3>Promotional videos</h3><p>Ads and brand videos for products, launches, and offers, cut to the length your platform needs.</p></div>
-    <div><h3>Motion and color</h3><p>Color correction, text animation, and transitions that match your brand and keep the look consistent.</p></div>
+  <div class="bay">
+    <div class="bay-bar">
+      <span class="bay-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="bay-name">Your project &mdash; edit timeline</span>
+      <span class="bay-tc">00:00:30:00</span>
+    </div>
+    <div class="bay-scrub" aria-hidden="true"></div>
+    <div class="bay-ruler" aria-hidden="true"><span>00:00</span><span>00:10</span><span>00:20</span><span>00:30</span></div>
+    <ol class="tracks">
+      <li class="svc-row" style="--accent:var(--flash)">
+        <div class="tk-side" aria-hidden="true"><span class="tk-id">V1</span><span class="tk-len">0:15</span></div>
+        <div class="tk-clip">
+          <div>
+            <h3>Instagram reels</h3>
+            <p>Vertical edits with strong hooks, beat-synced cuts, captions, and sound design built for the feed.</p>
+          </div>
+          <div class="tk-wave" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="svc-row" style="--accent:var(--pink)">
+        <div class="tk-side" aria-hidden="true"><span class="tk-id">V2</span><span class="tk-len">0:30</span></div>
+        <div class="tk-clip">
+          <div>
+            <h3>Promotional videos</h3>
+            <p>Ads and brand videos for products, launches, and offers, cut to the length your platform needs.</p>
+          </div>
+          <div class="tk-wave" aria-hidden="true"></div>
+        </div>
+      </li>
+      <li class="svc-row" style="--accent:#9fb0ff">
+        <div class="tk-side" aria-hidden="true"><span class="tk-id">V3</span><span class="tk-len">0:10</span></div>
+        <div class="tk-clip">
+          <div>
+            <h3>Motion and color</h3>
+            <p>Color correction, text animation, and transitions that match your brand and keep the look consistent.</p>
+          </div>
+          <div class="tk-wave" aria-hidden="true"></div>
+        </div>
+      </li>
+    </ol>
+    <div class="tk-master">
+      <div><span class="lbl">A1 &middot; Master</span><span class="val">Mixed, graded, <em>ready to post</em></span></div>
+      <a class="btn primary" href="#contact">Send me your footage</a>
+    </div>
   </div>
 </div></section>
 
 <section id="about"><div class="wrap about">
-  <div>
+  <div class="about-copy">
     <h2>Hi, I'm Pavly.</h2>
-    <p>I've been editing for about two years, focused on promotional videos and Instagram reels. I like short formats where every second has to earn its place.</p>
-    <p>Working with brands and creators, from the first hook to the final export.</p>
+    <p class="about-lede">I've been editing for about two years, mostly promotional videos and Instagram reels for brands and creators. I like short formats where every second has to earn its place.</p>
+    <p class="about-line"><mark>From the first hook to the final export.</mark></p>
     <div class="cta-row">
       <a class="btn primary" href="#contact">Start a project</a>
+      <a class="btn outline" href="#work">See my work</a>
     </div>
   </div>
   <div class="side">
@@ -409,7 +501,7 @@ dialog.wide .player{width:min(100%,calc((96dvh - 96px) * 16 / 9));aspect-ratio:1
     <div class="stats">
       <div class="stat"><b>2 Years</b><span>of editing experience</span></div>
       <div class="stat"><b>Reels + Promos</b><span>are my specialty</span></div>
-      <div class="stat"><b>Fast turnaround</b><span>ask me about your timeline</span></div>
+      <div class="stat"><b>Deadline-first</b><span>tell me your launch date</span></div>
     </div>
   </div>
 </div></section>
@@ -707,6 +799,15 @@ if(realReviews.length){
   // keep the nav link honest: no empty section to jump to
   document.querySelectorAll('a[href="#reviews"]').forEach(a => { a.parentElement.remove(); });
 }
+
+/* ---------- service timeline: waveform bars ---------- */
+document.querySelectorAll(".tk-wave").forEach((w, t) => {
+  for(let i = 0; i < 26; i++){
+    const bar = document.createElement("i");
+    bar.style.setProperty("--h", (16 + Math.round(Math.abs(Math.sin((i + 1) * (t + 2) * 1.35)) * 80)) + "%");
+    w.appendChild(bar);
+  }
+});
 
 /* ---------- init ---------- */
 fillCase(eagleGrid, eagle);
