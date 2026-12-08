@@ -256,8 +256,14 @@ footer{background:var(--ink);color:#9a9dbd;padding:26px 0;font-size:.88rem;text-
 .foot-name{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--paper);letter-spacing:.04em;line-height:1.1}
 .foot-tag{font-size:.72rem;letter-spacing:.16em;color:#9fb0ff;margin-top:4px}
 .foot-copy{margin:0}
-@media(max-width:560px){.foot-brand{flex-direction:column;text-align:center;gap:12px}}
-
+@media(max-width:560px){
+  .foot-brand{flex-direction:column;text-align:center;gap:14px}
+  .pb-lg{align-items:center}
+  .pb-lg b{font-size:4.6rem}
+  .pb-lg .pb-bars{gap:7px;margin-top:8px}
+  .pb-lg .pb-bars s{height:7px;width:40px}
+  .pb-lg .pb-bars s:nth-child(n+2){width:30px}
+}
 /* ---------- modal ---------- */
 dialog:focus{outline:none}
 dialog{border:0;background:transparent;padding:0;margin:auto;width:min(94vw,420px);max-width:94vw;max-height:96dvh;overflow:visible}
