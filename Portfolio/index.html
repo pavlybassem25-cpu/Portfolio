@@ -617,7 +617,8 @@ dialog.wide .player{width:min(100%,calc((96dvh - 96px) * 16 / 9));aspect-ratio:1
 /* ===== EDIT YOUR PROJECTS HERE =====
    type:   "Reel" or "Promo"
    video:  path to an .mp4 in the same folder (e.g. "videos/reel1.mp4"),
-           a YouTube link, a Vimeo link, or a Google Drive share link.
+           a YouTube link, a Vimeo link, a Google Drive share link,
+           or a Wistia /medias/ link.
            Leave it "" and the card shows a "Soon" tag instead of a dead tap.
    poster: optional thumbnail image path (e.g. "img/reel1.jpg")
    color:  background colour shown behind / instead of the poster
@@ -634,7 +635,7 @@ const projects = [
 ];
 
 const eagle = [
-  {title:"GOLDEN PLAZA 01", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/100Whe4BVWimSQpzSle12e21m7yZlomz3/view?usp=sharing", poster:"img/golden.png", color:"#2338f5", wide:true},
+  {title:"GOLDEN PLAZA 01", client:"Eagle Real Estate Development", type:"Promo", video:"https://pavlybassem25.wistia.com/medias/50fqyc18td", poster:"img/golden.png", color:"#2338f5", wide:true},
   {title:"GOLDEN PLAZA 02", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/11SbR98T_5vL-ZMoj5u8iWneAdZODsmo6/view?usp=sharing", poster:"img/show.png", color:"#2338f5", wide:true},
   {title:"GREEN PLAZA", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/1e7VSLf17-c8T4HIVXxv8zMNtBXso3UOG/view?usp=sharing", poster:"img/green.png", color:"#2338f5", wide:true},
   {title:"REHAB PLAZA", client:"Eagle Real Estate Development", type:"Promo", video:"https://drive.google.com/file/d/1Z1qgcKtIi4wWZ51eQyI9zIjU-Z7kTueh/view?usp=sharing", poster:"img/rehab.png", color:"#2338f5", wide:true},
@@ -756,6 +757,10 @@ function embed(v){
   const drive = v.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
   const yt = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
   const vimeo = v.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  const wistia = v.match(/wistia\.(?:com|net)\/(?:medias|m|embed\/iframe)\/([a-z0-9]+)/i) || v.match(/[?&]wvideo=([a-z0-9]+)/i);
+  if(wistia) return '<iframe src="https://fast.wistia.net/embed/iframe/' + wistia[1] + '?autoPlay=true" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  // Wistia /s/ share links don't contain the media ID, so they can only be opened on Wistia
+  if(/wistia\.com\/s\//i.test(v)) return '<div class="loading"><a href="' + v + '" target="_blank" rel="noopener" style="color:#fff">Watch this video on Wistia</a></div>';
   if(yt) return '<iframe src="https://www.youtube.com/embed/' + yt[1] + '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
   if(vimeo) return '<iframe src="https://player.vimeo.com/video/' + vimeo[1] + '?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
   if(drive) return '<iframe src="https://drive.google.com/file/d/' + drive[1] + '/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';
